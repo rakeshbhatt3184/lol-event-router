@@ -2,13 +2,13 @@
 
 A fully decoupled, three-tier microservice architecture demonstrating event-driven routing using RabbitMQ's Topic Exchanges.
 
-## 🏗️ Architecture Overview
+## Architecture Overview
 
 1. **Producer (FastAPI):** A web server (`game_engine.py`) that receives HTTP POST requests and uses Background Tasks to asynchronously publish events to a RabbitMQ Topic Exchange without blocking the web response.
 2. **Message Broker (RabbitMQ):** Runs locally via Docker, utilizing a `topic` exchange to route messages based on dot-separated routing keys (e.g., `champion.yasuo.respawn`).
 3. **Dynamic Consumers:** A CLI-driven worker script (`announcer.py`) that spins up temporary queues bound by user-defined wildcard rules (e.g., `champion.#` or `map.turret.*`).
 
-## 🚀 How to Run Locally
+## How to Run Locally
 
 ### 1. Start the RabbitMQ Broker
 Ensure Docker Desktop is running, then spin up the infrastructure:
